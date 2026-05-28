@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aegis Shield: An unbreakable, modern visual cryptosystem. Encrypt messages securely using AES-256-GCM and visualize them as Cyber-DNA strands or Generative Digital Art.">
+    <title>Aegis Shield // Unbeatable Visual Cryptosystem</title>
+    <!-- Google Fonts: Orbitron for headers, Inter for standard UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Canvas for Interactive Neural Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient Glowing Orbs for Glassmorphism Backdrop -->
+    <div class="glow-orb orb-primary" id="orb-1"></div>
+    <div class="glow-orb orb-secondary" id="orb-2"></div>
+    <div class="glow-orb orb-tertiary" id="orb-3"></div>
+
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="cyber-logo">🛡️</div>
+                <div class="logo-text">
+                    <h1>AEGIS SHIELD</h1>
+                    <span class="sub-logo">UNBEATABLE QUANTUM-GRADE CRYPTOSYSTEM</span>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span class="status-text" id="system-status">SECURE & READY</span>
+            </div>
+        </header>
+
+        <!-- Main Cryptographic Suite -->
+        <main class="app-body">
+            <!-- Left Panel: Form Control Panel -->
+            <section class="control-panel glass-card">
+                <div class="card-tabs">
+                    <button class="tab-btn active" id="tab-encrypt" onclick="switchMode('encrypt')">
+                        <span class="tab-icon">🔒</span> ENCRYPT CORE
+                    </button>
+                    <button class="tab-btn" id="tab-decrypt" onclick="switchMode('decrypt')">
+                        <span class="tab-icon">🔓</span> DECRYPT CORE
+                    </button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- ENCRYPT INTERFACE -->
+                    <div class="interface-group" id="encrypt-interface">
+                        <h2 class="section-title">Secure Encryption Engine</h2>
+                        <p class="section-description">Encode any plaintext into an unbreakable mathematical structure using AES-256-GCM authenticated cipher.</p>
+
+                        <div class="input-field">
+                            <label for="encrypt-input">Secret Plaintext Message</label>
+                            <textarea id="encrypt-input" placeholder="Enter secret message to secure..." rows="4"></textarea>
+                            <span class="char-counter" id="encrypt-char-count">0 characters</span>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="encrypt-password">Secret Password Phrase</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="encrypt-password" placeholder="Min. 16 chars with symbols, letters, numbers..." oninput="evaluatePasswordStrength(this.value, 'encrypt')">
+                                <button type="button" class="toggle-password" id="toggle-encrypt-pass" onclick="togglePasswordVisibility('encrypt-password', 'toggle-encrypt-pass')">👁️</button>
+                            </div>
+                            <div class="strength-meter">
+                                <div class="strength-bar" id="encrypt-strength-bar"></div>
+                            </div>
+                            <div class="strength-metrics">
+                                <span class="entropy-label" id="encrypt-entropy">Entropy: 0 bits</span>
+                                <span class="complexity-badge strength-none" id="encrypt-badge">WEAK</span>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Cryptography Settings (Collapsible) -->
+                        <details class="advanced-settings">
+                            <summary>Advanced Cryptography Shield Controls</summary>
+                            <div class="settings-grid">
+                                <div class="input-field-inline">
+                                    <label for="encrypt-iterations">PBKDF2 Key Iterations</label>
+                                    <input type="number" id="encrypt-iterations" value="100000" min="1000" max="500000">
+                                </div>
+                                <div class="input-field-inline">
+                                    <label for="encrypt-grid-size">Art Grid Dimensions</label>
+                                    <select id="encrypt-grid-size">
+                                        <option value="16">16 x 16 (Sleek)</option>
+                                        <option value="24" selected>24 x 24 (Balanced)</option>
+                                        <option value="32">32 x 32 (Detailed)</option>
+                                    </select>
+                                </div>
+                                <div class="input-field-inline" style="grid-column: span 2;">
+                                    <label for="encrypt-cascade-depth">Quantum Cascade Depth (Internal Complexity Layers)</label>
+                                    <input type="number" id="encrypt-cascade-depth" value="50" min="1" max="1000">
+                                </div>
+                            </div>
+                        </details>
+
+                        <button class="action-btn btn-encrypt" id="btn-run-encrypt" onclick="executeEncrypt()">
+                            <span class="btn-text">INITIALIZE ENCRYPTION SEQUENCE</span>
+                            <span class="btn-glow"></span>
+                        </button>
+                    </div>
+
+                    <!-- DECRYPT INTERFACE -->
+                    <div class="interface-group hidden" id="decrypt-interface">
+                        <h2 class="section-title">Security Decryption Engine</h2>
+                        <p class="section-description">Verify authentic signatures and decrypt Cyber-DNA base-codons or Generative Key Images back into plain text.</p>
+
+                        <!-- Visual Key Drag & Drop Area -->
+                        <div class="drop-zone" id="decrypt-drop-zone">
+                            <div class="drop-zone-content">
+                                <span class="drop-icon">📥</span>
+                                <p class="drop-text-primary">Drag & Drop visual Generative PNG Key or text file here</p>
+                                <p class="drop-text-secondary">or click to browse local filesystem</p>
+                                <input type="file" id="decrypt-file-input" class="hidden" accept=".png,.txt">
+                            </div>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="decrypt-input">Encoded Ciphertext or Cyber-DNA Sequence</label>
+                            <textarea id="decrypt-input" placeholder="Paste Cyber-DNA codons, standard Hex, or load a Visual Key image above..." rows="4"></textarea>
+                            <div class="file-loaded-banner hidden" id="file-loaded-banner">
+                                <span class="file-name-text" id="loaded-file-name">file_key.png loaded</span>
+                                <button class="clear-file-btn" onclick="clearLoadedFile()">✖</button>
+                            </div>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="decrypt-password">Decryption Password Phrase</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="decrypt-password" placeholder="Enter secure password linked to this payload...">
+                                <button type="button" class="toggle-password" id="toggle-decrypt-pass" onclick="togglePasswordVisibility('decrypt-password', 'toggle-decrypt-pass')">👁️</button>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Decrypt Config -->
+                        <details class="advanced-settings">
+                            <summary>Decryption Key Parameters</summary>
+                            <div class="settings-grid">
+                                <div class="input-field-inline">
+                                    <label for="decrypt-iterations">Expected Iterations</label>
+                                    <input type="number" id="decrypt-iterations" value="100000" min="1000" max="500000">
+                                </div>
+                                <div class="input-field-inline">
+                                    <label for="decrypt-cascade-depth">Cascade Depth Layers</label>
+                                    <input type="number" id="decrypt-cascade-depth" value="50" min="1" max="1000">
+                                </div>
+                            </div>
+                        </details>
+
+                        <button class="action-btn btn-decrypt" id="btn-run-decrypt" onclick="executeDecrypt()">
+                            <span class="btn-text">DECRYPT SECURE ENVELOPE</span>
+                            <span class="btn-glow"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Visual Cryptographic Output & Analyzer -->
+            <section class="visualizer-panel glass-card">
+                <div class="visualizer-header">
+                    <h2 class="visualizer-title">Secure Visualizer Suite</h2>
+                    <!-- Mode toggles for representations -->
+                    <div class="mode-toggles">
+                        <button class="mode-tab active" id="mode-dna" onclick="switchVisualMode('dna')">🧬 DNA Codon</button>
+                        <button class="mode-tab" id="mode-art" onclick="switchVisualMode('art')">🎨 Digital Art</button>
+                        <button class="mode-tab" id="mode-hex" onclick="switchVisualMode('hex')">💾 Hex Matrix</button>
+                    </div>
+                </div>
+
+                <div class="visualizer-body">
+                    <!-- DNA Sequence View -->
+                    <div class="visualizer-mode-container" id="visualizer-dna-container">
+                        <div class="dna-helix-animation" id="dna-helix-svg-wrapper">
+                            <!-- Beautiful Interactive SVG Double Helix -->
+                            <svg class="dna-helix-svg" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+                                <path class="dna-strand strand-a" d="M 0 50 Q 50 100 100 50 T 200 50 T 300 50 T 400 50" fill="none" stroke="rgba(0, 242, 254, 0.4)" stroke-width="2"/>
+                                <path class="dna-strand strand-b" d="M 0 50 Q 50 0 100 50 T 200 50 T 300 50 T 400 50" fill="none" stroke="rgba(185, 43, 226, 0.4)" stroke-width="2"/>
+                                <!-- Animated connection nodes will be appended via JS -->
+                            </svg>
+                        </div>
+                        <div class="output-wrapper">
+                            <label>🧬 Cyber-DNA Sequence Representation</label>
+                            <div class="dna-codon-view text-display" id="dna-display-box" onclick="copyToClipboard('dna-display-box')">
+                                [ SYSTEM IDLE // ENCRYPT A SECRET MESSAGE TO RENDER DNA CHAIN ]
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generative Art View -->
+                    <div class="visualizer-mode-container hidden" id="visualizer-art-container">
+                        <div class="canvas-artwork-wrapper">
+                            <div class="canvas-glow"></div>
+                            <canvas id="generative-art-canvas" width="480" height="480"></canvas>
+                        </div>
+                        <div class="canvas-controls">
+                            <button class="tool-btn" id="btn-download-art" onclick="downloadArtKey()" disabled>
+                                📥 DOWNLOAD DIGITAL ART KEY (.PNG)
+                            </button>
+                            <div class="canvas-meta" id="canvas-meta-info">
+                                Image Resolution: 24x24 Blocks // Seed: Secure Salt & Payload
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hex Matrix View -->
+                    <div class="visualizer-mode-container hidden" id="visualizer-hex-container">
+                        <div class="hex-matrix-display text-display" id="hex-display-box" onclick="copyToClipboard('hex-display-box')">
+                            00000000: -- -- -- -- -- -- -- --  -- -- -- -- -- -- -- --  IDLE STATE
+                            00000010: -- -- -- -- -- -- -- --  -- -- -- -- -- -- -- --  NO DATA ACTIVE
+                            00000020: -- -- -- -- -- -- -- --  -- -- -- -- -- -- -- --  WAITING FOR INPUT
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualizer-footer">
+                    <div class="metric-group">
+                        <div class="metric-item">
+                            <span class="metric-label">INTEGRITY LOCK</span>
+                            <span class="metric-val" id="val-integrity">AES-256-GCM / PBKDF2</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">ENTROPY RATING</span>
+                            <span class="metric-val" id="val-entropy-rating">N/A</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">DECRYPT AUTH</span>
+                            <span class="metric-val" id="val-auth">VERIFYING...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- System Activity Console / Output Logs -->
+        <footer class="app-footer glass-card">
+            <div class="console-header">
+                <h3>🖥️ CORE SYSTEM CONSOLE LOGS</h3>
+                <button class="clear-console-btn" onclick="clearConsole()">CLEAR TERMINAL</button>
+            </div>
+            <div class="console-body" id="console-logs">
+                <div class="console-line line-info">[SYSTEM INITIALIZATION] Secure Web Crypto components loaded.</div>
+                <div class="console-line line-success">[SYSTEM READY] AES-GCM engine standing by. Input password and message to create your shield.</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast-message">Copied to Clipboard!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
